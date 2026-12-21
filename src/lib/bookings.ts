@@ -37,14 +37,18 @@ export const methodValue = (m: string) => (m === 'POS / Card' ? 'pos' : m.toLowe
 /** Record money received; optionally settles a booking (marks it paid). */
 export function recordPayment(o: {
   customerId: number; item: string; amount: number; method: string; quantity?: number; booking?: Booking; staffId?: number | null;
+  /** Staff who did the work; the 40% commission is split between them. */
+  staffIds?: number[];
 }) {
+  const fallback = o.staffId ?? o.booking?.staff?.id;
+  const staffIds = o.staffIds?.length ? o.staffIds : fallback ? [fallback] : undefined;
   return post('/transactions/create', {
     customerId: o.customerId,
     paymentType: methodValue(o.method),
-    attendingStaff: o.staffId ?? o.booking?.staff?.id ?? undefined,
+    attendingStaff: staffIds?.[0],
     appointmentId: o.booking?.type === 'appointment' ? o.booking.record_id : undefined,
     orderId: o.booking?.type === 'order' ? o.booking.record_id : undefined,
-    items: [{ productOrService: o.item, quantity: o.quantity ?? 1, amount: o.amount }],
+    items: [{ productOrService: o.item, quantity: o.quantity ?? 1, amount: o.amount, staffIds }],
   });
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCatalog, useCustomers } from '../api/hooks';
+import { useCatalog, useCustomers, useStaff } from '../api/hooks';
 import { Modal, useUi } from '../components/Ui';
 import { METHODS, recordPayment } from '../lib/bookings';
 import { naira } from '../lib/format';
@@ -10,6 +10,10 @@ export function TransactionModal({ customerId: initialCustomer }: { customerId?:
   const qc = useQueryClient();
   const customers = useCustomers();
   const catalog = useCatalog();
+  const staffQ = useStaff();
+  const staff = (staffQ.data?.staff ?? []).filter((s) => s.active);
+  const [staffIds, setStaffIds] = useState<number[]>([]);
+  const toggleStaff = (id: number) => setStaffIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   const items = [...(catalog.data?.services ?? []), ...(catalog.data?.products ?? [])];
   const [customerId, setCustomerId] = useState<number | ''>(initialCustomer ?? '');
   const [item, setItem] = useState('');
@@ -41,7 +45,7 @@ export function TransactionModal({ customerId: initialCustomer }: { customerId?:
     if (amt <= 0) return setErr('Enter an amount greater than ₦0.');
     setBusy(true);
     try {
-      await recordPayment({ customerId: Number(customerId), item, amount: amt, method, quantity: Number(qty) || 1 });
+      await recordPayment({ customerId: Number(customerId), item, amount: amt, method, quantity: Number(qty) || 1, staffIds });
       await qc.invalidateQueries();
       ui.closeModal();
       ui.toast(naira(amt) + ' recorded');
@@ -72,6 +76,13 @@ export function TransactionModal({ customerId: initialCustomer }: { customerId?:
           <div className="field"><label>Quantity</label><input type="number" min={1} value={qty} onChange={(e) => { setQty(e.target.value); const p = items.find((x) => x.name === item); if (p) setAmount(String(Math.round(p.price * (Number(e.target.value) || 1)))); }} /></div>
           <div className="field"><label>Amount (₦)</label><input type="number" min={0} step={500} value={amount} onChange={(e) => setAmount(e.target.value)} /></div>
         </div>
+        {staff.length > 0 && (
+          <div className="field"><label>Staff who did it <span className="hint">optional · commission is split between the staff ticked</span></label>
+            <div className="checks">{staff.map((s) => (
+              <label key={s.id} className="check"><input type="checkbox" checked={staffIds.includes(s.id)} onChange={() => toggleStaff(s.id)} /> {s.name}</label>
+            ))}</div>
+          </div>
+        )}
         <div className="field"><label>Payment method</label><select value={method} onChange={(e) => setMethod(e.target.value)}>{METHODS.map((m) => <option key={m}>{m}</option>)}</select></div>
         {err && <p className="form-error">{err}</p>}
       </form>
