@@ -44,7 +44,7 @@ export function Inventory() {
         {synced && <span className="hint">Last updated from the Dara app {synced.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} at {synced.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true })}</span>}
       </div>
       <section className="panel">
-        {inv.isLoading ? <Loading /> : inv.error ? <ErrorBox error={inv.error} retry={() => inv.refetch()} /> : (
+        {inv.isLoading ? <Loading /> : inv.error && !inv.data ? <ErrorBox error={inv.error} retry={() => inv.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Product</th><th>Category</th><th>Current quantity</th><th>Unit</th><th>Reorder at</th><th>Status</th><th /></tr></thead>

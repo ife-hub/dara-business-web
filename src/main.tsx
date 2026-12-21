@@ -7,7 +7,19 @@ import { App } from './App';
 import './styles.css';
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: true } },
+  defaultOptions: {
+    queries: {
+      // Changes made on the phone show up here within ~10 seconds: every open screen
+      // re-checks the server every 10 s while the tab is visible (paused when hidden),
+      // and straight away when you come back to the tab.
+      staleTime: 5_000,
+      refetchInterval: 10_000,
+      refetchIntervalInBackground: false,
+      refetchOnWindowFocus: 'always',
+      refetchOnReconnect: 'always',
+      retry: 1,
+    },
+  },
 });
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

@@ -32,7 +32,7 @@ export function Catalog() {
           : <button className="btn primary" onClick={() => ui.openModal(() => <CatalogModal kind="product" />)}><Icon name="plus" />Add product</button>)}
       </div>
       <section className="panel">
-        {c.isLoading ? <Loading /> : c.error ? <ErrorBox error={c.error} retry={() => c.refetch()} /> : (
+        {c.isLoading ? <Loading /> : c.error && !c.data ? <ErrorBox error={c.error} retry={() => c.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Name</th><th>Category</th><th className="num">Price</th>{isSvc && <><th className="num">Duration</th><th className="num">Booked, last 30 days</th></>}</tr></thead>

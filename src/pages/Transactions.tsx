@@ -43,7 +43,7 @@ export function Transactions() {
         <button className="btn primary" onClick={() => ui.openModal(() => <TransactionModal />)}><Icon name="plus" />Add transaction</button>
       </div>
       <section className="panel">
-        {t.isLoading ? <Loading /> : t.error ? <ErrorBox error={t.error} retry={() => t.refetch()} /> : (
+        {t.isLoading ? <Loading /> : t.error && !t.data ? <ErrorBox error={t.error} retry={() => t.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Date</th><th>Customer</th><th>Service or product</th><th>Payment method</th><th>Notes</th><th className="num">Amount</th></tr></thead>

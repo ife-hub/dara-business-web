@@ -23,7 +23,7 @@ export function Training() {
   const t = useTraining(learner);
 
   if (t.isLoading) return <Loading />;
-  if (t.error || !t.data) return <ErrorBox error={t.error} retry={() => t.refetch()} />;
+  if (!t.data) return <ErrorBox error={t.error} retry={() => t.refetch()} />;
   const d = t.data;
 
   const course = courseId ? d.courses.find((c) => c.id === courseId) : null;
