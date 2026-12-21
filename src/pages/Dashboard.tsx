@@ -20,7 +20,7 @@ export function Dashboard() {
   const can = (s: string) => me!.permissions.sections.includes(s as never);
 
   if (q.isLoading) return <Loading />;
-  if (q.error || !q.data) return <ErrorBox error={q.error} retry={() => q.refetch()} />;
+  if (!q.data) return <ErrorBox error={q.error} retry={() => q.refetch()} />;
   const d = q.data;
   const k = d.kpis;
 

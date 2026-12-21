@@ -49,7 +49,7 @@ export function Staff() {
         <button className="btn primary" onClick={() => ui.openModal(() => <StaffModal />)}><Icon name="plus" />Add staff</button>
       </div>
       <section className="panel">
-        {s.isLoading ? <Loading /> : s.error ? <ErrorBox error={s.error} retry={() => s.refetch()} /> : (
+        {s.isLoading ? <Loading /> : s.error && !s.data ? <ErrorBox error={s.error} retry={() => s.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Staff</th><th>Role</th><th>Phone</th><th>Status</th><th className="num">Appointments today</th><th /></tr></thead>

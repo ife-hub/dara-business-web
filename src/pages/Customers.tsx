@@ -32,7 +32,7 @@ export function Customers() {
         <button className="btn primary" onClick={() => ui.openModal(() => <CustomerModal />)}><Icon name="plus" />Add customer</button>
       </div>
       <section className="panel">
-        {c.isLoading ? <Loading /> : c.error ? <ErrorBox error={c.error} retry={() => c.refetch()} /> : (
+        {c.isLoading ? <Loading /> : c.error && !c.data ? <ErrorBox error={c.error} retry={() => c.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Customer</th><th>Phone</th><th>Last visit</th><th className="num">Total spent</th><th className="num">Appointments</th><th>Status</th><th /></tr></thead>

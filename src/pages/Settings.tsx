@@ -21,7 +21,7 @@ export function Settings() {
   const [tab, setTab] = useState<SettingsTab>(allowed[0] ?? 'branch');
 
   if (s.isLoading) return <Loading />;
-  if (s.error || !s.data) return <ErrorBox error={s.error} retry={() => s.refetch()} />;
+  if (!s.data) return <ErrorBox error={s.error} retry={() => s.refetch()} />;
 
   return (
     <div className="settings">

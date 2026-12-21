@@ -44,7 +44,7 @@ export function Invoices() {
         <button className="btn primary" onClick={() => ui.openModal(() => <InvoiceModal />)}><Icon name="plus" />Create invoice</button>
       </div>
       <section className="panel">
-        {inv.isLoading ? <Loading /> : inv.error ? <ErrorBox error={inv.error} retry={() => inv.refetch()} /> : (
+        {inv.isLoading ? <Loading /> : inv.error && !inv.data ? <ErrorBox error={inv.error} retry={() => inv.refetch()} /> : (
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Invoice</th><th>Customer</th><th className="num">Amount</th><th>Date</th><th>Due date</th><th>Status</th><th /></tr></thead>
