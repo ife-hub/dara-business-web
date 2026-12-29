@@ -83,6 +83,15 @@ export function Modal({ title, sub, size, children, footer }: { title: string; s
     return () => window.clearTimeout(t);
   }, []);
 
+  // Bring a new error message into view: it sits at the end of the body, which may be scrolled.
+  useEffect(() => {
+    const body = ref.current?.querySelector('.m-b');
+    if (!body) return;
+    const obs = new MutationObserver(() => body.querySelector('.form-error')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    obs.observe(body, { childList: true, subtree: true, characterData: true });
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && closeModal()}>
       <div className={'modal ' + (size ?? '')} role="dialog" aria-modal="true" aria-labelledby="mTitle" ref={ref}>
